@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env*.local
+.env
+next-env.d.ts
+*.tsbuildinfo
+# Dữ liệu thật của shop – không commit
+data/db.json
+.DS_Store
+data/db.backup-*.json

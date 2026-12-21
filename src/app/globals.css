@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #ecfdf7;
+  --color-brand-100: #d1faec;
+  --color-brand-200: #a7f3da;
+  --color-brand-500: #10a37f;
+  --color-brand-600: #0b8a6b;
+  --color-brand-700: #0a6e57;
+  --color-brand-900: #063d31;
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  /* Sàn TMĐT cá cảnh: nền sáng, header xanh biển, giá đỏ cam, nút mua cam */
+  --color-abyss: #f3f5f8; /* nền trang */
+  --color-deep: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef2f7;
+  --color-ink: #1f2937;
+  --color-mist: #6b7280;
+  --color-glow: #0b6fd6; /* xanh thương hiệu */
+  --color-glow-2: #0ea5c6;
+  --color-gold: #e5391f; /* giá */
+  --color-gold-2: #f04e23;
+  --color-warn: #b45309;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-700;
+}
+@utility btn-outline {
+  @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-100;
+}
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+@utility input {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium text-slate-700;
+}
+@utility card {
+  @apply rounded-xl border border-slate-200 bg-white;
+}
+
+/* ===== Giao diện khách (kiểu sàn thương mại điện tử) – bọc trong .shop ===== */
+.shop {
+  @apply min-h-screen bg-abyss text-ink antialiased;
+}
+.shop ::selection { background: rgba(11, 111, 214, 0.2); }
+.shop :focus-visible { outline: 2px solid var(--color-glow); outline-offset: 2px; border-radius: 6px; }
+.font-display { font-family: var(--font-display); }
+.shop-wrap { @apply mx-auto w-full max-w-[1240px] px-3 sm:px-4; }
+
+@utility sbtn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-5 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+/* Nút chính (Mua ngay) – cùng dải màu với header */
+@utility sbtn-gold {
+  @apply sbtn text-white hover:brightness-105;
+  background: linear-gradient(135deg, #0a56b8, #0b6fd6 55%, #0ea5c6);
+  box-shadow: 0 2px 8px rgba(11, 111, 214, 0.35);
+}
+@utility sbtn-glow {
+  @apply sbtn text-white hover:brightness-110;
+  background: linear-gradient(180deg, #1a86ee, #0b6fd6);
+}
+/* Thêm vào giỏ / nút phụ */
+@utility sbtn-ghost {
+  @apply sbtn border border-glow/50 bg-glow/5 text-glow hover:bg-glow/10;
+}
+@utility sinput {
+  @apply w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-slate-400 focus:border-glow focus:ring-2 focus:ring-glow/20;
+}
+@utility slabel {
+  @apply mb-1.5 block text-sm font-medium text-slate-600;
+}
+@utility glass {
+  @apply border border-slate-200 bg-white shadow-md;
+}
+@utility scard {
+  @apply rounded-lg border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)];
+}
+@utility chip {
+  @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-glow hover:text-glow;
+}
+@utility chip-on {
+  @apply border-glow bg-glow/10 text-glow;
+}
+
+.glow-card { transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s; }
+.glow-card:hover, .glow-card:focus-within {
+  border-color: var(--color-glow);
+  box-shadow: 0 6px 20px -6px rgba(11, 111, 214, 0.35);
+  transform: translateY(-2px);
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* thanh trượt giá 2 đầu */
+.range-dual { pointer-events: none; -webkit-appearance: none; appearance: none; background: transparent; position: absolute; inset: 0; width: 100%; height: 100%; }
+.range-dual::-webkit-slider-thumb { pointer-events: auto; -webkit-appearance: none; height: 20px; width: 20px; border-radius: 9999px; background: #fff; border: 2px solid #0b6fd6; box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: grab; }
+.range-dual::-moz-range-thumb { pointer-events: auto; height: 16px; width: 16px; border-radius: 9999px; background: #fff; border: 2px solid #0b6fd6; cursor: grab; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shop * { scroll-behavior: auto !important; }
+}
