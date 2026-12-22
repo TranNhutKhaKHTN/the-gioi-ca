@@ -33,7 +33,7 @@ export function ProductCard({ p }: { p: Product }) {
 
   return (
     <article
-      className="glow-card group relative flex h-full flex-col overflow-hidden rounded-md border border-slate-200 bg-white"
+      className="pcard group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white"
       onPointerEnter={enter}
       onPointerLeave={leave}
     >
@@ -51,7 +51,7 @@ export function ProductCard({ p }: { p: Product }) {
         )}
 
         {p.videoUrl && (
-          <span className="pointer-events-none absolute left-0 top-2 z-[2] flex items-center gap-1 rounded-r-sm bg-glow px-2 py-0.5 text-[11px] font-semibold text-white shadow">
+          <span className="pointer-events-none absolute left-0 top-2 z-[2] flex items-center gap-1 rounded-r-full bg-rose-500 pl-2 pr-3 py-0.5 text-[11px] font-semibold text-white shadow">
             <Play size={9} fill="currentColor" aria-hidden /> Video thật
           </span>
         )}
@@ -81,7 +81,7 @@ export function ProductCard({ p }: { p: Product }) {
         <p className="mt-auto text-lg font-bold leading-6 text-gold">{formatVND(p.price)}</p>
 
         <div className="flex gap-1.5 pt-0.5">
-          <button type="button" disabled={soldOut} onClick={() => buyNow()} className="sbtn-gold min-w-0 flex-1 !rounded !px-2 !py-1.5 text-xs font-bold">
+          <button type="button" disabled={soldOut} onClick={() => buyNow()} className="sbtn-gold min-w-0 flex-1 !rounded-full !px-2 !py-2 text-xs font-bold">
             Mua ngay
           </button>
           <button
@@ -89,7 +89,7 @@ export function ProductCard({ p }: { p: Product }) {
             disabled={soldOut}
             onClick={() => addToCart()}
             aria-label={`Thêm ${p.name} vào giỏ`}
-            className="sbtn-ghost shrink-0 !rounded !px-2.5 !py-1.5"
+            className="sbtn-ghost shrink-0 !rounded-full !px-3 !py-2"
           >
             <ShoppingCart size={15} aria-hidden />
             <span className="sr-only">+ Giỏ</span>

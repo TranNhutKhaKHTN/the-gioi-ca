@@ -55,7 +55,7 @@ export function ProductBuy({ p }: { p: Product }) {
         <button type="button" disabled={soldOut} onClick={() => addToCart(qty)} className="flex flex-1 flex-col items-center justify-center gap-0.5 bg-glow/10 text-[11px] font-medium text-glow disabled:opacity-50">
           <ShoppingCart size={20} aria-hidden /> Thêm vào giỏ
         </button>
-        <button type="button" disabled={soldOut} onClick={() => buyNow(qty)} className="flex flex-[1.3] items-center justify-center bg-gradient-to-r from-[#0a56b8] via-[#0b6fd6] to-[#0ea5c6] text-sm font-bold text-white disabled:opacity-50">
+        <button type="button" disabled={soldOut} onClick={() => buyNow(qty)} className="flex flex-[1.3] items-center justify-center bg-glow text-sm font-bold text-white disabled:opacity-50">
           {soldOut ? "Hết hàng" : "Mua ngay"}
         </button>
       </div>

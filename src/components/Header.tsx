@@ -22,10 +22,9 @@ export function Header() {
   const path = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 shadow-sm">
-      <div className="bg-gradient-to-r from-[#0a56b8] via-[#0b6fd6] to-[#0ea5c6] text-white">
-        <div className="shop-wrap hidden items-center justify-between py-1.5 text-xs text-white/90 md:flex">
-          <p>Video thật 100% · Bảo hành cá chết khi nhận · Thanh toán khi nhận hàng (COD)</p>
+    <header className="sticky top-0 z-40">
+      <div className="header-glass text-white">
+        <div className="shop-wrap hidden items-center justify-end py-1.5 text-xs text-white/90 md:flex">
           <div className="flex items-center gap-4">
             {zaloLink && (
               <a href={zaloLink} target="_blank" rel="noreferrer" className="hover:text-white hover:underline">
@@ -54,11 +53,11 @@ export function Header() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Tìm kiếm"
-              className="flex h-10 w-full items-center rounded-md bg-white p-0.5 text-left shadow-sm sm:h-11"
+              className="flex h-10 w-full items-center rounded-full bg-white p-1 text-left shadow-sm sm:h-11"
             >
               <span className="flex-1 truncate px-3 text-sm text-slate-400">Tìm cá, cây thủy sinh, phụ kiện…</span>
               <kbd className="mr-2 hidden rounded border border-slate-300 px-1.5 text-[11px] text-slate-400 sm:inline">/</kbd>
-              <span className="flex h-full w-12 items-center justify-center rounded bg-gradient-to-r from-[#0a56b8] to-[#0b6fd6] text-white sm:w-16">
+              <span className="flex h-full w-12 items-center justify-center rounded-full bg-[#f35f29] text-white sm:w-16">
                 <Search size={18} aria-hidden />
               </span>
             </button>
@@ -99,7 +98,7 @@ export function Header() {
         </div>
       </div>
 
-      <nav className="border-b border-slate-200 bg-white" aria-label="Danh mục chính">
+      <nav className="border-b border-slate-200/70 bg-white/90 backdrop-blur" aria-label="Danh mục chính">
         <ul className="shop-wrap no-scrollbar flex gap-1 overflow-x-auto py-1 text-sm">
           <li>
             <Link href="/tim-kiem" className={`block whitespace-nowrap rounded px-3 py-2 font-medium hover:text-glow ${path === "/tim-kiem" ? "text-glow" : "text-slate-700"}`}>

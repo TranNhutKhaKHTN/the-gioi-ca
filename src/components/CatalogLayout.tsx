@@ -204,7 +204,8 @@ export function CatalogLayout({
         {subtitle && <p className="mt-1 max-w-2xl text-sm text-mist">{subtitle}</p>}
       </div>
 
-      <div className="lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-4">
+      <div>
+        {/* TẠM ẨN BỘ LỌC (sidebar desktop) – bỏ comment để bật lại
         <aside className="hidden lg:block" aria-label="Bộ lọc">
           <div className="scard sticky top-36 max-h-[calc(100svh-10rem)] overflow-y-auto p-4">
             <div className="mb-2 flex items-center justify-between">
@@ -218,13 +219,16 @@ export function CatalogLayout({
             {panel}
           </div>
         </aside>
+        */}
 
         <div className={`min-w-0 transition-opacity ${pending ? "opacity-60" : ""}`}>
           <div className="scard mb-3 flex flex-wrap items-center gap-2 bg-slate-100/70 px-3 py-2.5">
+            {/* TẠM ẨN nút Bộ lọc mobile
             <button type="button" onClick={() => setSheet(true)} className="sbtn-ghost !bg-white lg:hidden">
               <SlidersHorizontal size={16} aria-hidden /> Bộ lọc
               {filterCount > 0 && <span className="rounded-full bg-glow px-1.5 text-xs font-bold text-white">{filterCount}</span>}
             </button>
+            */}
             <span className="hidden text-sm text-slate-500 sm:inline">Sắp xếp theo</span>
             {(["moi", "sap-het"] as SortKey[]).map((k) => (
               <button
@@ -276,6 +280,7 @@ export function CatalogLayout({
         </div>
       </div>
 
+      {/* TẠM ẨN bottom sheet bộ lọc
       <Overlay open={sheet} onClose={() => setSheet(false)} side="bottom" label="Bộ lọc sản phẩm" hideClose className="flex flex-col">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4">
           <h2 className="text-lg font-bold">Bộ lọc</h2>
@@ -293,6 +298,7 @@ export function CatalogLayout({
           </button>
         </div>
       </Overlay>
+      */}
     </div>
   );
 }

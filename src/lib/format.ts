@@ -13,7 +13,7 @@ export function formatDate(iso: string) {
   });
 }
 
-export const SHOP_NAME = process.env.NEXT_PUBLIC_SHOP_NAME || "Bể Xanh Aquarium";
+export const SHOP_NAME = process.env.NEXT_PUBLIC_SHOP_NAME || "Thế Giới Cá";
 export const ZALO_PHONE = process.env.NEXT_PUBLIC_ZALO_PHONE || "";
 export const zaloLink = ZALO_PHONE ? `https://zalo.me/${ZALO_PHONE}` : null;
 export const TIKTOK_URL = process.env.NEXT_PUBLIC_TIKTOK_URL || "";

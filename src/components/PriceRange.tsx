@@ -37,7 +37,7 @@ export function PriceRange({
       <div className="relative mx-2 mt-4 h-5">
         <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-slate-100" />
         <div
-          className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-glow to-glow-2"
+          className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-glow"
           style={{ left: `${pct(lo)}%`, right: `${100 - pct(hi)}%` }}
         />
         <input

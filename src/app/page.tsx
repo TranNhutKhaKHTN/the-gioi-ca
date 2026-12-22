@@ -3,6 +3,7 @@ import { ShopShell } from "@/components/ShopShell";
 import { ProductGrid } from "@/components/ProductGrid";
 import { TrustBadges } from "@/components/TrustBadges";
 import { Banner } from "@/components/home/Banner";
+import { Reveal } from "@/components/Reveal";
 import { Carousel } from "@/components/home/Carousel";
 import { StarterCombo } from "@/components/home/StarterCombo";
 import { TikTokCta } from "@/components/home/TikTokCta";
@@ -25,19 +26,21 @@ const QUICK_CATS = [
   { name: "Bể cá", emoji: "🐟", href: "/nhom/phu-kien?loai=be-ca" },
 ];
 
-function Section({ title, href, tone = "text-glow", children }: { title: string; href?: string; tone?: string; children: React.ReactNode }) {
+function Section({ title, href, tone = "text-slate-900", children }: { title: string; href?: string; tone?: string; children: React.ReactNode }) {
   return (
-    <section className="scard overflow-hidden">
-      <div className="flex items-center justify-between border-b border-slate-100 px-3 py-3 sm:px-4">
-        <h2 className={`text-base font-extrabold uppercase tracking-wide sm:text-lg ${tone}`}>{title}</h2>
-        {href && (
-          <Link href={href} className="text-sm text-glow hover:underline">
-            Xem tất cả ›
-          </Link>
-        )}
-      </div>
-      <div className="p-2 sm:p-4">{children}</div>
-    </section>
+    <Reveal>
+      <section>
+        <div className="mb-3 flex items-center justify-between sm:mb-4">
+          <h2 className={`sec-title text-lg font-extrabold tracking-tight sm:text-2xl ${tone}`}>{title}</h2>
+          {href && (
+            <Link href={href} className="rounded-full border border-glow/30 bg-white px-3.5 py-1.5 text-xs font-semibold text-glow transition hover:bg-glow hover:text-white sm:text-sm">
+              Xem tất cả →
+            </Link>
+          )}
+        </div>
+        {children}
+      </section>
+    </Reveal>
   );
 }
 
@@ -58,7 +61,7 @@ export default async function HomePage() {
 
   return (
     <ShopShell>
-      <div className="space-y-3 sm:space-y-4">
+      <div className="space-y-8 sm:space-y-12">
         <div className="grid gap-2 sm:gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <Banner />
           <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-1">
@@ -69,28 +72,28 @@ export default async function HomePage() {
               <Link
                 key={g.slug}
                 href={`/nhom/${g.slug}`}
-                className={`glow-card relative flex min-h-[100px] items-center overflow-hidden rounded-lg p-4 text-white lg:min-h-0 ${i === 0 ? "bg-gradient-to-r from-[#0f766e] to-[#22c55e]" : "bg-gradient-to-r from-[#3730a3] to-[#6366f1]"}`}
+                className={`pcard relative flex min-h-[100px] items-center overflow-hidden rounded-2xl p-4 text-white lg:min-h-0 bg-[#f35f29]`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 <span className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/0" aria-hidden />
                 <div className="relative">
-                  <p className="text-lg font-extrabold sm:text-xl">{g.name}</p>
-                  <p className="text-xs text-white/85">{counts[g.slug]} sản phẩm ›</p>
+                  <p className="text-lg font-extrabold sm:text-2xl">{g.name}</p>
+                  <p className="mt-1 inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-xs backdrop-blur">{counts[g.slug]} sản phẩm →</p>
                 </div>
               </Link>
             ))}
           </div>
         </div>
 
-        <TrustBadges />
+        <Reveal><TrustBadges /></Reveal>
 
         <Section title="Danh mục">
-          <ul className="no-scrollbar -mx-1 flex justify-between gap-1 overflow-x-auto sm:gap-2">
+          <ul className="no-scrollbar -mx-1 flex justify-between gap-2 overflow-x-auto px-1 pb-3 pt-1">
             {QUICK_CATS.map((c) => (
-              <li key={c.name} className="min-w-[76px] flex-1">
-                <Link href={c.href} className="group flex flex-col items-center gap-2 px-1 text-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-2xl transition group-hover:border-glow group-hover:bg-glow/5 sm:h-16 sm:w-16 sm:text-3xl">
+              <li key={c.name} className="min-w-[84px] flex-1">
+                <Link href={c.href} className="cat-tile group flex flex-col items-center gap-2 rounded-2xl border border-white bg-white px-1 py-3 text-center shadow-[0_6px_20px_-10px_rgba(243, 95, 41,.35)]">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-2xl sm:h-16 sm:w-16 sm:text-3xl">
                     {c.emoji}
                   </span>
                   <span className="whitespace-nowrap text-xs font-medium text-slate-700 group-hover:text-glow sm:text-sm">{c.name}</span>
@@ -101,7 +104,7 @@ export default async function HomePage() {
         </Section>
 
         {lowStock.length > 0 && (
-          <Section title="🔥 Sắp hết hàng" href="/tim-kiem?sap=sap-het" tone="text-gold">
+          <Section title="🔥 Sắp hết hàng" href="/tim-kiem?sap=sap-het" tone="text-slate-900">
             <Carousel items={lowStock} label="Sắp hết hàng" />
           </Section>
         )}
@@ -121,13 +124,11 @@ export default async function HomePage() {
         )}
 
         <section>
-          <div className="scard mb-2 border-b-[3px] border-b-glow px-4 py-3 text-center sm:mb-3">
-            <h2 className="text-base font-extrabold uppercase tracking-wide text-glow sm:text-lg">Gợi ý hôm nay</h2>
-          </div>
+          <h2 className="sec-title mb-3 text-lg font-extrabold tracking-tight text-slate-900 sm:mb-4 sm:text-2xl">Gợi ý hôm nay</h2>
           <ProductGrid items={products.slice(0, 18)} dense />
           {products.length > 18 && (
             <div className="mt-4 text-center">
-              <Link href="/tim-kiem" className="sbtn-ghost !bg-white !px-12 !py-2.5">Xem thêm</Link>
+              <Link href="/tim-kiem" className="sbtn-ghost !rounded-full !bg-white !px-12 !py-3">Xem thêm →</Link>
             </div>
           )}
         </section>

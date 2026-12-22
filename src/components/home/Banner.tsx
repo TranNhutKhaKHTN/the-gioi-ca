@@ -5,9 +5,9 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const SLIDES = [
-  { tone: "from-[#0a56b8] via-[#0b6fd6] to-[#0ea5c6]", title: "Cá mới về mỗi ngày", sub: "Xem video quay thật từng chú cá – thấy là mê, chọn là chốt.", cta: "Xem cá mới về", href: "/nhom/ca-canh", art: "🐠", photo: "/fish/mau-betta1.jpg" },
-  { tone: "from-[#0f766e] via-[#0d9488] to-[#22c55e]", title: "Combo cho người mới nuôi", sub: "Loài dễ nuôi, vật tư cần thiết – bắt đầu bể đầu tiên không lo sai bước.", cta: "Xem combo", href: "/#combo", art: "🌿", photo: "/fish/banner-thuy-sinh.jpg" },
-  { tone: "from-[#3730a3] via-[#4f46e5] to-[#0b6fd6]", title: "Bảo hành cá chết khi nhận", sub: "Quay video lúc mở hộp để được đổi. Thanh toán COD, giao nhanh nội thành.", cta: "Mua sắm ngay", href: "/tim-kiem", art: "🛡️", photo: "/fish/mau-ca-vang1.jpg" },
+  { tone: "bg-[#f35f29]", title: "Cá mới về mỗi ngày", sub: "Xem video quay thật từng chú cá – thấy là mê, chọn là chốt.", cta: "Xem cá mới về", href: "/nhom/ca-canh", art: "🐠", photo: "/fish/mau-betta1.jpg" },
+  { tone: "bg-[#f35f29]", title: "Combo cho người mới nuôi", sub: "Loài dễ nuôi, vật tư cần thiết – bắt đầu bể đầu tiên không lo sai bước.", cta: "Xem combo", href: "/#combo", art: "🌿", photo: "/fish/banner-thuy-sinh.jpg" },
+  { tone: "bg-[#f35f29]", title: "Bảo hành cá chết khi nhận", sub: "Quay video lúc mở hộp để được đổi. Thanh toán COD, giao nhanh nội thành.", cta: "Mua sắm ngay", href: "/tim-kiem", art: "🛡️", photo: "/fish/mau-ca-vang1.jpg" },
 ];
 
 export function Banner() {
@@ -32,7 +32,7 @@ export function Banner() {
     >
       <div className="flex transition-transform duration-500 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
         {SLIDES.map((s, idx) => (
-          <div key={s.title} className={`relative flex min-h-[170px] w-full shrink-0 items-center bg-gradient-to-r p-5 text-white sm:min-h-[260px] sm:p-10 ${s.tone}`} aria-hidden={idx !== i}>
+          <div key={s.title} className={`relative flex min-h-[170px] w-full shrink-0 items-center p-5 text-white sm:min-h-[260px] sm:p-10 ${s.tone}`} aria-hidden={idx !== i}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={s.photo} alt="" loading={idx === 0 ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover" />
             {/* lớp đen mờ dần: 60% bên trái → 0% bên phải, giúp chữ dễ đọc */}
