@@ -5,7 +5,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 
 const COOKIE = "admin_session";
 
-function secret() {
+export function secret() {
   return process.env.AUTH_SECRET || "dev-secret-doi-trong-env";
 }
 function password() {

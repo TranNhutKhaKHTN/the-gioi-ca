@@ -66,7 +66,17 @@ export interface Order {
   createdAt: string;
 }
 
+/** Tài khoản khách mua hàng */
+export interface User {
+  id: string;
+  name: string;
+  phone: string; // đã chuẩn hoá, vd "0901234567"
+  passwordHash: string; // "salt:hash" (scrypt)
+  createdAt: string;
+}
+
 export interface DB {
   products: Product[];
   orders: Order[];
+  users?: User[]; // db.json cũ chưa có trường này
 }

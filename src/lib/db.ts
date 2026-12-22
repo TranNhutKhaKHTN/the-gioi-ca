@@ -2,7 +2,7 @@ import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
 import { randomUUID } from "crypto";
-import type { DB, Order, Product } from "./types";
+import type { DB, Order, Product, User } from "./types";
 import { SEED } from "./seed";
 import { applyFilters, type Filters } from "./filters";
 
@@ -134,6 +134,29 @@ export async function updateOrderStatus(id: string, status: Order["status"]) {
   return mutate((db) => {
     const o = db.orders.find((x) => x.id === id);
     if (o) o.status = status;
+  });
+}
+
+/* ---------- Tài khoản khách ---------- */
+
+export async function getUser(id: string) {
+  const db = await readDB();
+  return db.users?.find((u) => u.id === id) ?? null;
+}
+
+export async function getUserByPhone(phone: string) {
+  const db = await readDB();
+  return db.users?.find((u) => u.phone === phone) ?? null;
+}
+
+/** Trả về null nếu số điện thoại đã có tài khoản */
+export async function createUser(data: Omit<User, "id" | "createdAt">) {
+  return mutate((db) => {
+    db.users ??= [];
+    if (db.users.some((u) => u.phone === data.phone)) return null;
+    const user: User = { ...data, id: shortId(), createdAt: new Date().toISOString() };
+    db.users.push(user);
+    return user;
   });
 }
 

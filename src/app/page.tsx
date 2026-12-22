@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ShopShell } from "@/components/ShopShell";
 import { ProductGrid } from "@/components/ProductGrid";
-import { TrustBadges } from "@/components/TrustBadges";
 import { Banner } from "@/components/home/Banner";
 import { Reveal } from "@/components/Reveal";
 import { Carousel } from "@/components/home/Carousel";
@@ -85,8 +84,6 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
-
-        <Reveal><TrustBadges /></Reveal>
 
         <Section title="Danh mục">
           <ul className="no-scrollbar -mx-1 flex justify-between gap-2 overflow-x-auto px-1 pb-3 pt-1">

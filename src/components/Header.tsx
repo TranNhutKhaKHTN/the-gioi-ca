@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Fish, Search, ShoppingCart } from "lucide-react";
-import { GROUPS } from "@/lib/categories";
-import { SHOP_NAME, TIKTOK_URL, ZALO_PHONE, zaloLink } from "@/lib/format";
+import { SHOP_NAME, TIKTOK_URL } from "@/lib/format";
+import { logoutUser } from "@/app/(tai-khoan)/actions";
 import { useCart } from "./CartProvider";
 
 const HOT = [
@@ -17,26 +16,32 @@ const HOT = [
   { label: "Lọc", href: "/nhom/phu-kien?loai=loc" },
 ];
 
-export function Header() {
+export function Header({ userName }: { userName?: string }) {
   const { count, bump, openDrawer, setSearchOpen } = useCart();
-  const path = usePathname();
 
   return (
     <header className="sticky top-0 z-40">
       <div className="header-glass text-white">
-        <div className="shop-wrap hidden items-center justify-end py-1.5 text-xs text-white/90 md:flex">
+        <div className="shop-wrap flex items-center justify-end py-1.5 text-xs text-white/90">
           <div className="flex items-center gap-4">
-            {zaloLink && (
-              <a href={zaloLink} target="_blank" rel="noreferrer" className="hover:text-white hover:underline">
-                Zalo: {ZALO_PHONE}
-              </a>
-            )}
             {TIKTOK_URL && (
               <a href={TIKTOK_URL} target="_blank" rel="noreferrer" className="hover:text-white hover:underline">
                 TikTok
               </a>
             )}
-            <Link href="/gio-hang" className="hover:text-white hover:underline">Kiểm tra giỏ hàng</Link>
+            {userName ? (
+              <>
+                <span className="max-w-[200px] truncate">Xin chào, {userName}</span>
+                <form action={logoutUser}>
+                  <button className="cursor-pointer hover:text-white hover:underline">Đăng xuất</button>
+                </form>
+              </>
+            ) : (
+              <>
+                <Link href="/dang-nhap" className="hover:text-white hover:underline">Đăng nhập</Link>
+                <Link href="/dang-ky" className="hover:text-white hover:underline">Đăng ký</Link>
+              </>
+            )}
           </div>
         </div>
 
@@ -97,29 +102,6 @@ export function Header() {
           </button>
         </div>
       </div>
-
-      <nav className="border-b border-slate-200/70 bg-white/90 backdrop-blur" aria-label="Danh mục chính">
-        <ul className="shop-wrap no-scrollbar flex gap-1 overflow-x-auto py-1 text-sm">
-          <li>
-            <Link href="/tim-kiem" className={`block whitespace-nowrap rounded px-3 py-2 font-medium hover:text-glow ${path === "/tim-kiem" ? "text-glow" : "text-slate-700"}`}>
-              Tất cả
-            </Link>
-          </li>
-          {GROUPS.map((g) => {
-            const on = path === `/nhom/${g.slug}`;
-            return (
-              <li key={g.slug}>
-                <Link
-                  href={`/nhom/${g.slug}`}
-                  className={`block whitespace-nowrap rounded px-3 py-2 font-medium hover:text-glow ${on ? "text-glow" : "text-slate-700"}`}
-                >
-                  {g.emoji} {g.name}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
     </header>
   );
 }
