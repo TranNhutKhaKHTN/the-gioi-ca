@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { checkPassword, clearSession, requireAdmin, setSession } from "@/lib/auth";
-import { createProduct, deleteProduct, updateOrderStatus, updateProduct } from "@/lib/db";
+import { createProduct, deleteProduct, ReadOnlyError, updateOrderStatus, updateProduct } from "@/lib/db";
 import { getCategory, getColor } from "@/lib/categories";
 import { parseVideoUrl } from "@/lib/video";
 import type { CareLevel, OrderStatus, Product, Temperament } from "@/lib/types";
@@ -63,8 +63,13 @@ export async function saveProduct(_: SaveState, formData: FormData): Promise<Sav
     status: s("status") === "draft" ? "draft" : "published",
   };
 
-  if (id) await updateProduct(id, data);
-  else await createProduct(data);
+  try {
+    if (id) await updateProduct(id, data);
+    else await createProduct(data);
+  } catch (err) {
+    if (!(err instanceof ReadOnlyError)) throw err;
+    return { error: "Bản web này chỉ đọc. Hãy sửa trên máy rồi đẩy data/products.json lên." };
+  }
 
   revalidatePath("/", "layout");
   redirect("/admin");

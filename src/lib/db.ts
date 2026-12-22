@@ -7,36 +7,57 @@ import { SEED } from "./seed";
 import { applyFilters, type Filters } from "./filters";
 
 /**
- * Lớp lưu trữ đơn giản bằng file JSON (data/db.json) cho MVP.
- * Mọi chỗ khác chỉ gọi các hàm bên dưới, nên sau này đổi sang
- * Postgres/Supabase/Prisma chỉ cần viết lại file này.
+ * Lưu trữ bằng file JSON tĩnh:
+ * - data/products.json: sản phẩm, commit cùng code nên deploy lên là có
+ * - data/db.json: đơn hàng + tài khoản khách, chỉ ở máy chạy web (không commit)
  *
- * LƯU Ý: file JSON không dùng được trên hosting serverless (Vercel…)
- * vì ổ đĩa không lưu lại. Chạy trên VPS thì ổn.
+ * Trên Vercel ổ đĩa chỉ đọc: xem sản phẩm bình thường, mọi thao tác ghi báo ReadOnlyError.
+ * Muốn đổi sản phẩm: chạy web trên máy, sửa trong /admin rồi commit data/products.json.
  */
 
-const DB_PATH = path.join(process.cwd(), "data", "db.json");
+const DATA_DIR = path.join(process.cwd(), "data");
+const PRODUCTS_PATH = path.join(DATA_DIR, "products.json");
+const DB_PATH = path.join(DATA_DIR, "db.json");
+
+export class ReadOnlyError extends Error {}
 
 let queue: Promise<unknown> = Promise.resolve();
 
-async function readDB(): Promise<DB> {
+async function readJSON<T>(file: string, fallback: T): Promise<T> {
   try {
-    const raw = await fs.readFile(DB_PATH, "utf8");
-    return JSON.parse(raw) as DB;
+    return JSON.parse(await fs.readFile(file, "utf8")) as T;
   } catch (err: unknown) {
-    if ((err as NodeJS.ErrnoException).code === "ENOENT") {
-      await writeDB(SEED);
-      return structuredClone(SEED);
-    }
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return structuredClone(fallback);
     throw err;
   }
 }
 
-async function writeDB(db: DB) {
-  await fs.mkdir(path.dirname(DB_PATH), { recursive: true });
-  const tmp = DB_PATH + ".tmp";
-  await fs.writeFile(tmp, JSON.stringify(db, null, 2), "utf8");
-  await fs.rename(tmp, DB_PATH);
+async function readDB(): Promise<DB> {
+  const [products, rest] = await Promise.all([
+    readJSON(PRODUCTS_PATH, SEED.products),
+    readJSON<Partial<DB>>(DB_PATH, {}),
+  ]);
+  return { products, orders: rest.orders ?? [], users: rest.users ?? [] };
+}
+
+async function writeJSON(file: string, data: unknown) {
+  const tmp = file + ".tmp";
+  await fs.writeFile(tmp, JSON.stringify(data, null, 2) + "\n", "utf8");
+  await fs.rename(tmp, file);
+}
+
+async function writeDB({ products, ...rest }: DB) {
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await writeJSON(DB_PATH, rest);
+    await writeJSON(PRODUCTS_PATH, products);
+  } catch (err: unknown) {
+    if (["EROFS", "EACCES", "ENOENT"].includes((err as NodeJS.ErrnoException).code ?? "")) {
+      console.error("Không ghi được dữ liệu (ổ đĩa chỉ đọc):", err);
+      throw new ReadOnlyError("Ổ đĩa chỉ đọc");
+    }
+    throw err;
+  }
 }
 
 /** Chạy tuần tự các thao tác ghi để tránh ghi đè lẫn nhau */

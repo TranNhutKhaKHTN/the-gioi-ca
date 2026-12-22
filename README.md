@@ -16,7 +16,7 @@ npm run dev
 - Trang shop: http://localhost:3000
 - Trang người bán: http://localhost:3000/admin (mật khẩu = `ADMIN_PASSWORD`, mặc định `admin` nếu chưa cấu hình)
 
-Lần chạy đầu sẽ tự tạo `data/db.json` với 6 sản phẩm mẫu (có chữ "mẫu" trong tên), xoá trong trang admin là xong.
+Sản phẩm nằm trong `data/products.json`, có sẵn các sản phẩm mẫu (có chữ "mẫu" trong tên), xoá trong trang admin là xong.
 
 ## Có gì trong bản này
 
@@ -68,6 +68,6 @@ src/
 
 ## Trước khi chạy thật
 
-- **Lưu trữ:** `lib/db.ts` đang dùng file JSON, hợp với chạy thử hoặc chạy trên VPS. Nếu deploy lên Vercel/serverless thì dữ liệu không lưu lại được, cần đổi sang Postgres (Supabase, Neon…). Chỉ phải viết lại file `lib/db.ts`.
+- **Lưu trữ:** sản phẩm nằm trong `data/products.json` (commit cùng code). Đơn hàng và tài khoản khách nằm trong `data/db.json` (không commit). Trên Vercel web chỉ đọc: xem sản phẩm được, còn đặt hàng, đăng ký và sửa sản phẩm thì không. Muốn đổi sản phẩm thì sửa ở `/admin` trên máy rồi commit `data/products.json`.
 - Đổi `ADMIN_PASSWORD` và `AUTH_SECRET` trong `.env.local`.
 - Sau đó có thể thêm: thông báo đơn mới qua Zalo/Telegram, phí ship theo khu vực, upload ảnh cho phụ kiện.

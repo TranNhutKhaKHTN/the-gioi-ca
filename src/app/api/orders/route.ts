@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createOrder, getProduct } from "@/lib/db";
+import { createOrder, getProduct, ReadOnlyError } from "@/lib/db";
 import type { OrderItem } from "@/lib/types";
 
 export async function POST(req: Request) {
@@ -40,11 +40,15 @@ export async function POST(req: Request) {
   }
 
   const total = items.reduce((s, i) => s + i.price * i.qty, 0);
-  const order = await createOrder({
-    items,
-    total,
-    customer: { name, phone, address, note: String(c.note ?? "").trim() || undefined },
-  });
-
-  return NextResponse.json({ id: order.id, total: order.total });
+  try {
+    const order = await createOrder({
+      items,
+      total,
+      customer: { name, phone, address, note: String(c.note ?? "").trim() || undefined },
+    });
+    return NextResponse.json({ id: order.id, total: order.total });
+  } catch (err) {
+    if (!(err instanceof ReadOnlyError)) throw err;
+    return NextResponse.json({ error: "Web chưa nhận đơn trực tuyến, vui lòng nhắn Zalo cho shop để đặt hàng" }, { status: 503 });
+  }
 }

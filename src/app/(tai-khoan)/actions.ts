@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { createUser, getUserByPhone } from "@/lib/db";
+import { createUser, getUserByPhone, ReadOnlyError } from "@/lib/db";
 import { clearUserSession, hashPassword, normalizePhone, setUserSession, verifyPassword } from "@/lib/user-auth";
 
 /** name/phone trả lại để form không bị xoá trắng khi có lỗi */
@@ -19,7 +19,13 @@ export async function registerUser(_: AccountState, formData: FormData): Promise
   if (password.length < 8 || password.length > 128) return fail("Mật khẩu cần từ 8 đến 128 ký tự");
   if (password !== String(formData.get("confirm") ?? "")) return fail("Mật khẩu nhập lại không khớp");
 
-  const user = await createUser({ name, phone, passwordHash: await hashPassword(password) });
+  let user;
+  try {
+    user = await createUser({ name, phone, passwordHash: await hashPassword(password) });
+  } catch (err) {
+    if (!(err instanceof ReadOnlyError)) throw err;
+    return fail("Web chưa mở đăng ký tài khoản, vui lòng quay lại sau");
+  }
   if (!user) return fail("Số điện thoại này đã có tài khoản");
   await setUserSession(user.id);
   redirect("/");
