@@ -162,7 +162,7 @@ body {
 .cat-tile:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 28px -12px rgba(243, 95, 41,.5); }
 
 .header-glass { background: #f35f29; }
-.footer-ocean { background: #374151; }
+.footer-ocean { background: #f2f2f2; }
 
 @media (prefers-reduced-motion: reduce) {
   .bubble, .swim, .float-y, .wave-a { animation: none !important; }

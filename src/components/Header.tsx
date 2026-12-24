@@ -22,8 +22,9 @@ export function Header({ userName }: { userName?: string }) {
   return (
     <header className="sticky top-0 z-40">
       <div className="header-glass text-white">
-        <div className="shop-wrap flex items-center justify-end py-1.5 text-xs text-white/90">
-          <div className="flex items-center gap-4">
+        <div className="shop-wrap flex items-center justify-between gap-4 py-1.5 text-xs text-white/90">
+          <Link href="/shop" className="whitespace-nowrap hover:text-white hover:underline">Danh sách shop</Link>
+          <div className="flex min-w-0 items-center gap-4 whitespace-nowrap">
             {TIKTOK_URL && (
               <a href={TIKTOK_URL} target="_blank" rel="noreferrer" className="hover:text-white hover:underline">
                 TikTok
@@ -31,7 +32,7 @@ export function Header({ userName }: { userName?: string }) {
             )}
             {userName ? (
               <>
-                <span className="max-w-[200px] truncate">Xin chào, {userName}</span>
+                <span className="max-w-[130px] truncate sm:max-w-[200px]">Xin chào, {userName}</span>
                 <form action={logoutUser}>
                   <button className="cursor-pointer hover:text-white hover:underline">Đăng xuất</button>
                 </form>

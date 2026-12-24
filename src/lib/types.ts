@@ -7,6 +7,7 @@ export interface Product {
   name: string;
   price: number; // VND
   category: string; // slug trong categories.ts
+  shopId?: string; // id trong data/shops.json
   videoUrl?: string; // link TikTok / YouTube gốc
   imageUrl?: string; // ảnh (dùng cho phụ kiện không có video)
   thumbnailUrl?: string; // ảnh đại diện lấy từ video
@@ -64,6 +65,17 @@ export interface Order {
   total: number;
   status: OrderStatus;
   createdAt: string;
+}
+
+/** Shop bán cá – data/shops.json */
+export interface Shop {
+  id: string; // dùng trong link /shop/<id>
+  name: string;
+  description: string;
+  area: string;
+  coverUrl?: string;
+  avatarUrl?: string;
+  zalo?: string; // số Zalo, không dấu cách; bỏ trống thì ẩn nút
 }
 
 /** Tài khoản khách mua hàng */

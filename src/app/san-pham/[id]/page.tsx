@@ -9,6 +9,7 @@ import { ColorDots, specRows } from "@/components/ProductSpecs";
 import { TrustBadges } from "@/components/TrustBadges";
 import { getProduct, listProducts } from "@/lib/db";
 import { getCategory, getGroup } from "@/lib/categories";
+import { getShop } from "@/lib/shops";
 import { formatVND } from "@/lib/format";
 import { isTallVideo } from "@/lib/video";
 
@@ -28,6 +29,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   const cat = getCategory(p.category);
   const group = getGroup(cat?.group ?? "");
   const related = (await listProducts({ category: p.category })).filter((x) => x.id !== p.id).slice(0, 4);
+  const shop = getShop(p.shopId);
   const tall = isTallVideo(p.videoUrl);
 
   return (
@@ -81,6 +83,12 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           </div>
 
           <dl className="space-y-3 text-sm">
+            {shop && (
+              <div className="flex gap-4">
+                <dt className="w-24 shrink-0 text-slate-500">Shop bán</dt>
+                <dd><Link href={`/shop/${shop.id}`} className="font-medium text-glow hover:underline">{shop.name}</Link></dd>
+              </div>
+            )}
             <div className="flex gap-4">
               <dt className="w-24 shrink-0 text-slate-500">Vận chuyển</dt>
               <dd>Giao nhanh nội thành · Thanh toán khi nhận hàng (COD)</dd>

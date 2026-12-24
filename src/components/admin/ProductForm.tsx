@@ -5,6 +5,7 @@ import { useActionState, useRef, useState } from "react";
 import Link from "next/link";
 import { saveProduct } from "@/app/admin/actions";
 import { CARE_LEVEL_LABEL, CATEGORIES, COLORS, GROUPS, ORIGIN_SUGGESTIONS, TAG_SUGGESTIONS, TEMPERAMENT_LABEL } from "@/lib/categories";
+import { SHOPS } from "@/lib/shops";
 import { parseVideoUrl } from "@/lib/video";
 import type { Product, ProductDraft } from "@/lib/types";
 
@@ -14,6 +15,7 @@ type Fields = {
   price: string;
   name: string;
   category: string;
+  shopId: string;
   description: string;
   size: string;
   careLevel: string;
@@ -33,6 +35,7 @@ function initial(p?: Product): Fields {
     price: p ? String(p.price) : "",
     name: p?.name ?? "",
     category: p?.category ?? "",
+    shopId: p?.shopId ?? "",
     description: p?.description ?? "",
     size: p?.size ?? "",
     careLevel: p?.careLevel ?? "",
@@ -304,6 +307,15 @@ export function ProductForm({ product }: { product?: Product }) {
         </div>
 
         <div className="card space-y-3 p-4">
+          <div>
+            <label className="label">Shop bán</label>
+            <select name="shopId" value={f.shopId} onChange={set("shopId")} className="input">
+              <option value="">— Chưa chọn shop —</option>
+              {SHOPS.map((x) => (
+                <option key={x.id} value={x.id}>{x.name}</option>
+              ))}
+            </select>
+          </div>
           <div>
             <label className="label">Số lượng trong kho</label>
             <input name="stock" type="number" min={0} value={f.stock} onChange={set("stock")} className="input" />

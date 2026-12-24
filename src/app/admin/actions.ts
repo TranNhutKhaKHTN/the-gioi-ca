@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { checkPassword, clearSession, requireAdmin, setSession } from "@/lib/auth";
 import { createProduct, deleteProduct, ReadOnlyError, updateOrderStatus, updateProduct } from "@/lib/db";
 import { getCategory, getColor } from "@/lib/categories";
+import { getShop } from "@/lib/shops";
 import { parseVideoUrl } from "@/lib/video";
 import type { CareLevel, OrderStatus, Product, Temperament } from "@/lib/types";
 
@@ -49,6 +50,7 @@ export async function saveProduct(_: SaveState, formData: FormData): Promise<Sav
     name: s("name") || "Sản phẩm chưa đặt tên",
     price,
     category,
+    shopId: getShop(s("shopId"))?.id,
     videoUrl: videoUrl || undefined,
     imageUrl: imageUrl || undefined,
     thumbnailUrl: s("thumbnailUrl") || parseVideoUrl(videoUrl)?.thumbnailUrl || undefined,

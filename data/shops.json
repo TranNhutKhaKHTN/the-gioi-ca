@@ -1,0 +1,242 @@
+[
+  {
+    "id": "betta-house",
+    "name": "Betta House (mẫu)",
+    "description": "Chuyên cá Betta và Guppy, có video quay từng con.",
+    "area": "Quận 7, TP.HCM",
+    "coverUrl": "/fish/mau-betta4.jpg",
+    "avatarUrl": "/fish/mau-betta2.jpg"
+  },
+  {
+    "id": "ca-vang-koi",
+    "name": "Cá Vàng & Koi Garden (mẫu)",
+    "description": "Cá vàng Ranchu và Koi mini cho bể kính, hồ nhỏ.",
+    "area": "Thủ Đức, TP.HCM",
+    "coverUrl": "/fish/mau-koi001.jpg",
+    "avatarUrl": "/fish/mau-ranchu2.jpg"
+  },
+  {
+    "id": "thuy-sinh-xanh",
+    "name": "Thủy Sinh Xanh (mẫu)",
+    "description": "Cây thủy sinh, tép, cá nhỏ và phụ kiện cho bể thủy sinh.",
+    "area": "Cầu Giấy, Hà Nội",
+    "coverUrl": "/fish/banner-thuy-sinh.jpg",
+    "avatarUrl": "/fish/mau-tep001.jpg"
+  },
+  {
+    "id": "guppy-mini",
+    "name": "Guppy Mini (mẫu)",
+    "description": "Guppy nhiều dòng, bán theo cặp và theo bầy.",
+    "area": "Gò Vấp, TP.HCM",
+    "coverUrl": "/fish/mau-guppy1.jpg",
+    "avatarUrl": "/fish/mau-guppy2.jpg"
+  },
+  {
+    "id": "ranchu-viet",
+    "name": "Ranchu Việt (mẫu)",
+    "description": "Cá vàng Ranchu tuyển chọn theo dáng và đầu.",
+    "area": "Hà Đông, Hà Nội",
+    "coverUrl": "/fish/mau-ranchu3.jpg",
+    "avatarUrl": "/fish/mau-ca-vang1.jpg"
+  },
+  {
+    "id": "tep-canh-mini",
+    "name": "Tép Cảnh Mini (mẫu)",
+    "description": "Tép cherry và các dòng tép màu cho bể nhỏ.",
+    "area": "Hải Châu, Đà Nẵng",
+    "coverUrl": "/fish/mau-tep2.jpg",
+    "avatarUrl": "/fish/mau-tep001.jpg"
+  },
+  {
+    "id": "reu-va-lua",
+    "name": "Rêu & Lũa (mẫu)",
+    "description": "Rêu, lũa và vật liệu làm bố cục bể.",
+    "area": "Bình Thạnh, TP.HCM",
+    "coverUrl": "/fish/mau-reu001.jpg",
+    "avatarUrl": "/fish/mau-da001.jpg"
+  },
+  {
+    "id": "neon-aqua",
+    "name": "Neon Aqua (mẫu)",
+    "description": "Cá nhỏ bơi đàn cho bể thủy sinh.",
+    "area": "Tân Bình, TP.HCM",
+    "coverUrl": "/fish/mau-neon01.jpg",
+    "avatarUrl": "/fish/mau-tetra2.jpg"
+  },
+  {
+    "id": "koi-mini-sai-gon",
+    "name": "Koi Mini Sài Gòn (mẫu)",
+    "description": "Koi mini cho hồ ban công và sân nhỏ.",
+    "area": "Quận 12, TP.HCM",
+    "coverUrl": "/fish/mau-koi001.jpg",
+    "avatarUrl": "/fish/mau-koi001.jpg"
+  },
+  {
+    "id": "betta-thai",
+    "name": "Betta Thái (mẫu)",
+    "description": "Betta dòng Thái: halfmoon, plakat, fancy.",
+    "area": "Quận 10, TP.HCM",
+    "coverUrl": "/fish/mau-betta1.jpg",
+    "avatarUrl": "/fish/mau-betta3.jpg"
+  },
+  {
+    "id": "be-xanh",
+    "name": "Bể Xanh (mẫu)",
+    "description": "Cây tiền cảnh và cây cắt cắm cho người mới.",
+    "area": "Đống Đa, Hà Nội",
+    "coverUrl": "/fish/mau-cay001.jpg",
+    "avatarUrl": "/fish/mau-reu001.jpg"
+  },
+  {
+    "id": "phu-kien-thuy-sinh",
+    "name": "Phụ Kiện Thủy Sinh 24 (mẫu)",
+    "description": "Lọc, vật liệu lọc và phụ kiện cho bể nhỏ.",
+    "area": "Tân Phú, TP.HCM",
+    "coverUrl": "/fish/mau-loc001.jpg",
+    "avatarUrl": "/fish/mau-loc001.jpg"
+  },
+  {
+    "id": "ca-canh-mien-tay",
+    "name": "Cá Cảnh Miền Tây (mẫu)",
+    "description": "Cá cảnh dễ nuôi, giá mềm.",
+    "area": "Ninh Kiều, Cần Thơ",
+    "coverUrl": "/fish/mau-guppy3.png",
+    "avatarUrl": "/fish/mau-guppy1.jpg"
+  },
+  {
+    "id": "da-lua-dep",
+    "name": "Đá Lũa Đẹp (mẫu)",
+    "description": "Đá, lũa và phụ kiện trang trí bể cá.",
+    "area": "Thanh Xuân, Hà Nội",
+    "coverUrl": "/fish/mau-da001.jpg",
+    "avatarUrl": "/fish/mau-da001.jpg"
+  },
+  {
+    "id": "thuc-an-ca",
+    "name": "Tiệm Thức Ăn Cá (mẫu)",
+    "description": "Thức ăn cho cá nhỏ, cá vàng và tép.",
+    "area": "Phú Nhuận, TP.HCM",
+    "coverUrl": "/fish/mau-tacan1.jpg",
+    "avatarUrl": "/fish/mau-tacan1.jpg"
+  },
+  {
+    "id": "aqua-da-lat",
+    "name": "Aqua Đà Lạt (mẫu)",
+    "description": "Cây thủy sinh ưa mát và rêu.",
+    "area": "TP. Đà Lạt, Lâm Đồng",
+    "coverUrl": "/fish/banner-thuy-sinh.jpg",
+    "avatarUrl": "/fish/mau-cay001.jpg"
+  },
+  {
+    "id": "ca-canh-hai-phong",
+    "name": "Cá Cảnh Hải Phòng (mẫu)",
+    "description": "Cá cảnh nước ngọt cho gia đình.",
+    "area": "Lê Chân, Hải Phòng",
+    "coverUrl": "/fish/mau-tetra2.jpg",
+    "avatarUrl": "/fish/mau-neon01.jpg"
+  },
+  {
+    "id": "betta-ha-noi",
+    "name": "Betta Hà Nội (mẫu)",
+    "description": "Betta trống mái, nhận chọn cá theo màu.",
+    "area": "Hai Bà Trưng, Hà Nội",
+    "coverUrl": "/fish/mau-betta3.jpg",
+    "avatarUrl": "/fish/mau-betta1.jpg"
+  },
+  {
+    "id": "vuon-thuy-sinh",
+    "name": "Vườn Thủy Sinh (mẫu)",
+    "description": "Cây, rêu và tép cho bể mini để bàn.",
+    "area": "Biên Hòa, Đồng Nai",
+    "coverUrl": "/fish/mau-reu001.jpg",
+    "avatarUrl": "/fish/mau-cay001.jpg"
+  },
+  {
+    "id": "ca-vang-ha-thanh",
+    "name": "Cá Vàng Hà Thành (mẫu)",
+    "description": "Cá vàng nhiều dáng cho bể phòng khách.",
+    "area": "Long Biên, Hà Nội",
+    "coverUrl": "/fish/mau-ca-vang1.jpg",
+    "avatarUrl": "/fish/mau-ranchu3.jpg"
+  },
+  {
+    "id": "guppy-da-nang",
+    "name": "Guppy Đà Nẵng (mẫu)",
+    "description": "Guppy thuần dòng, bán theo cặp.",
+    "area": "Thanh Khê, Đà Nẵng",
+    "coverUrl": "/fish/mau-guppy2.jpg",
+    "avatarUrl": "/fish/mau-guppy3.png"
+  },
+  {
+    "id": "nano-tank",
+    "name": "Nano Tank (mẫu)",
+    "description": "Cá nhỏ, tép và cây cho bể dưới 20 lít.",
+    "area": "Quận 3, TP.HCM",
+    "coverUrl": "/fish/banner-thuy-sinh.jpg",
+    "avatarUrl": "/fish/mau-tetra2.jpg"
+  },
+  {
+    "id": "tep-mau-binh-duong",
+    "name": "Tép Màu Bình Dương (mẫu)",
+    "description": "Tép màu sinh sản, bán theo bầy.",
+    "area": "Thủ Dầu Một, Bình Dương",
+    "coverUrl": "/fish/mau-tep001.jpg",
+    "avatarUrl": "/fish/mau-tep2.jpg"
+  },
+  {
+    "id": "ho-koi-nha-pho",
+    "name": "Hồ Koi Nhà Phố (mẫu)",
+    "description": "Koi và cá vàng cho hồ sân thượng.",
+    "area": "Nhà Bè, TP.HCM",
+    "coverUrl": "/fish/mau-ranchu2.jpg",
+    "avatarUrl": "/fish/mau-koi001.jpg"
+  },
+  {
+    "id": "ca-canh-nha-trang",
+    "name": "Cá Cảnh Nha Trang (mẫu)",
+    "description": "Cá cảnh nước ngọt và phụ kiện cơ bản.",
+    "area": "TP. Nha Trang, Khánh Hòa",
+    "coverUrl": "/fish/mau-neon01.jpg",
+    "avatarUrl": "/fish/mau-guppy2.jpg"
+  },
+  {
+    "id": "betta-fancy",
+    "name": "Betta Fancy Corner (mẫu)",
+    "description": "Betta fancy và koi nhiều màu.",
+    "area": "Quận 8, TP.HCM",
+    "coverUrl": "/fish/mau-betta2.jpg",
+    "avatarUrl": "/fish/mau-betta4.jpg"
+  },
+  {
+    "id": "thuy-sinh-hue",
+    "name": "Thủy Sinh Huế (mẫu)",
+    "description": "Cây thủy sinh và cá bơi đàn.",
+    "area": "TP. Huế",
+    "coverUrl": "/fish/mau-cay001.jpg",
+    "avatarUrl": "/fish/mau-neon01.jpg"
+  },
+  {
+    "id": "tiem-ca-nho",
+    "name": "Tiệm Cá Nhỏ (mẫu)",
+    "description": "Cá nhỏ dễ nuôi cho người mới bắt đầu.",
+    "area": "Bắc Từ Liêm, Hà Nội",
+    "coverUrl": "/fish/mau-guppy1.jpg",
+    "avatarUrl": "/fish/mau-tetra2.jpg"
+  },
+  {
+    "id": "loc-va-den",
+    "name": "Lọc & Đèn Aqua (mẫu)",
+    "description": "Lọc, đèn và thiết bị cho bể thủy sinh.",
+    "area": "Bình Tân, TP.HCM",
+    "coverUrl": "/fish/mau-loc001.jpg",
+    "avatarUrl": "/fish/banner-thuy-sinh.jpg"
+  },
+  {
+    "id": "ca-canh-vung-tau",
+    "name": "Cá Cảnh Vũng Tàu (mẫu)",
+    "description": "Cá vàng, guppy và thức ăn cho cá.",
+    "area": "TP. Vũng Tàu",
+    "coverUrl": "/fish/mau-ranchu3.jpg",
+    "avatarUrl": "/fish/mau-guppy1.jpg"
+  }
+]

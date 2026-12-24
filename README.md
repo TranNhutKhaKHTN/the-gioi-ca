@@ -66,6 +66,10 @@ src/
   lib/video.ts          nhận diện link TikTok/YouTube
 ```
 
+## Thêm shop
+
+Sửa `data/shops.json` (link shop là `/shop/<id>`), rồi vào `/admin` chọn "Shop bán" cho từng sản phẩm.
+
 ## Trước khi chạy thật
 
 - **Lưu trữ:** sản phẩm nằm trong `data/products.json` (commit cùng code). Đơn hàng và tài khoản khách nằm trong `data/db.json` (không commit). Trên Vercel web chỉ đọc: xem sản phẩm được, còn đặt hàng, đăng ký và sửa sản phẩm thì không. Muốn đổi sản phẩm thì sửa ở `/admin` trên máy rồi commit `data/products.json`.
